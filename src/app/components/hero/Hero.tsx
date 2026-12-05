@@ -82,6 +82,9 @@ export default function Hero() {
         src="https://www.pexels.com/download/video/5336511/"
         className="-z-20 object-cover object-[center_44%] absolute inset-0 h-full w-full"
         autoPlay
+        poster="/heroposter.png"
+        playsInline
+        preload="auto"
         loop
         muted
       />

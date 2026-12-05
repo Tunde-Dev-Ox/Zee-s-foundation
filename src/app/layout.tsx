@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     description: defaultDescription,
     images: [
       {
-        url: '/logo.svg',
+        url: '/logo.png',
         width: 1200,
         height: 630,
         alt: `${siteName} - Empowering children with special needs across Africa`,
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: siteName,
     description: defaultDescription,
-    images: ['/logo.svg'],
+    images: ['/logo.png'],
     creator: '@zirachildcarefoundation', // Update with actual Twitter handle if available
   },
   robots: {
