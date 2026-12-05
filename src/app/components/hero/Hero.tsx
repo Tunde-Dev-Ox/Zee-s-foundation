@@ -1,169 +1,131 @@
-'use client';
-import { motion } from "framer-motion";
+"use client";
+
+import { useEffect, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
+import { animate, stagger } from "animejs";
+import { ArrowUpRight } from "lucide-react";
+import { GiTakeMyMoney } from "react-icons/gi";
 
-const Hero = () => {
-  // Container animation
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2, // slower cascade
-        delayChildren: 0.5,
-      }
-    }
-  };
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-  // Word animations
-  const wordVariants = {
-    hidden: { opacity: 0, y: 50, rotateX: -90 },
-    show: { 
-      opacity: 1, 
-      y: 0,
-      rotateX: 0,
-      transition: {
-        type: "spring" as const,
-        damping: 18,     // smoother
-        stiffness: 70,   // less snappy
-        duration: 1.3,
-      }
-    }
-  };
+export default function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
 
-  // Subline effect
-  const sublineVariants = {
-    hidden: { opacity: 0, scale: 0.8, y: 20 },
-    show: { 
-      opacity: 1, 
-      scale: 1,
-      y: 0,
-      transition: {
-        type: "spring" as const,
-        damping: 20,
-        stiffness: 60,
-        duration: 1.5,
-        delay: 0.1,
-      }
+  useIsomorphicLayoutEffect(() => {
+    const hero = heroRef.current;
+    if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
     }
-  };
 
-  // Paragraph
-  const textVariants = {
-    hidden: { opacity: 0, x: -30 },
-    show: { 
-      opacity: 1, 
-      x: 0,
-      transition: {
-        duration: 1.3,
-      }
-    }
-  };
+    const video = hero.querySelector("video");
+    const shade = hero.querySelector<HTMLElement>("[data-hero-shade]");
+    const content = hero.querySelector<HTMLElement>("[data-hero-content]");
+    const headlineLines = hero.querySelectorAll<HTMLElement>("[data-hero-line]");
+    const actions = hero.querySelector<HTMLElement>("[data-hero-actions]");
 
-  // Button
-  const buttonVariants = {
-    hidden: { opacity: 0, scale: 0.85 },
-    show: { 
-      opacity: 1, 
-      scale: 1,
-      transition: {
-        type: "spring" as const,
-        damping: 15,
-        stiffness: 80,
-        delay: 1.2,
-        duration: 1.5,
-      }
+    const animations: ReturnType<typeof animate>[] = [];
+
+    if (video) {
+      animations.push(animate(video, {
+        scale: [1.12, 1.02],
+        duration: 2400,
+        ease: "outCubic",
+      }));
     }
-  };
+    if (shade) {
+      animations.push(animate(shade, {
+        opacity: [0.35, 1],
+        duration: 1500,
+        ease: "outQuad",
+      }));
+    }
+    if (content) {
+      animations.push(animate(content, {
+        opacity: [0, 1],
+        y: [28, 0],
+        duration: 950,
+        delay: 180,
+        ease: "outQuart",
+      }));
+    }
+    if (headlineLines.length > 0) {
+      animations.push(animate(headlineLines, {
+        opacity: [0, 1],
+        y: ["112%", "0%"],
+        filter: ["blur(12px)", "blur(0px)"],
+        duration: 1150,
+        delay: stagger(150, { start: 260 }),
+        ease: "outExpo",
+      }));
+    }
+    if (actions) {
+      animations.push(animate(actions, {
+        opacity: [0, 1],
+        y: [20, 0],
+        duration: 800,
+        delay: 760,
+        ease: "outQuart",
+      }));
+    }
+
+    return () => animations.forEach((animation) => animation.revert());
+  }, []);
 
   return (
-    <section className="relative h-screen pt-[4rem] overflow-hidden max-[768px]:pt-0">
-      {/* Video Background */}
+    <section
+      ref={heroRef}
+      aria-labelledby="hero-title"
+      className="relative isolate flex items-end overflow-hidden text-white min-h-screen max-[580px]:min-h-[780px]"
+    >
       <video
-        src="https://qkfncm5e7gfdvlw8.public.blob.vercel-storage.com/6323333-uhd_3840_2160_25fps.mp4"
-        muted
+        src="https://www.pexels.com/download/video/5336511/"
+        className="-z-20 object-cover object-[center_44%] absolute inset-0 h-full w-full"
         autoPlay
         loop
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover"
-      ></video>
-
-      {/* Overlay */}
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.5, ease: "easeInOut" }}
-        className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70 pointer-events-none"
+        muted
+      />
+      <div
+        aria-hidden="true"
+        data-hero-shade
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,4,0.2)_100%,rgba(0,0,0,0.6)_80%)]"
       />
 
-      {/* Content */}
-      <motion.div 
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="relative z-10 flex flex-col items-start justify-center h-full text-white max-w-[1200px] m-auto py-4 px-5"
-      >
-        <h1 className="text-5xl md:text-[4rem] font-[900] mb-6 leading-tight max-w-[750px]">
-          <div className="mb-2 flex flex-wrap">
-            {["Every", "Child's", "Story"].map((word, i) => (
-              <motion.span
-                key={i}
-                variants={wordVariants}
-                className="inline-block mr-3"
-                style={{ transformOrigin: "top" }}
-              >
-                {word}
-              </motion.span>
-            ))}
+      <div className="mx-auto w-full max-w-[1800px] px-6 pb-12 pt-36 sm:px-10 lg:px-12 absolute bottom-0 left-1/2 -translate-x-1/2">
+        <div data-hero-content className="max-w-212.5">
+          <h1
+            id="hero-title"
+            className="font-ultra max-w-212.5 text-[clamp(3rem,7.2vw,6.8rem)] leading-[0.98] tracking-tighter text-white text-balance"
+          >
+            <span className="block overflow-hidden pb-[0.06em]">
+              <span data-hero-line className="block">A little support.</span>
+            </span>
+            <span className="block overflow-hidden pb-[0.06em]">
+              <span data-hero-line className="block">A world of possibility.</span>
+            </span>
+          </h1>
+          <p className="mt-4 max-w-[600px] text-base font-light leading-relaxed text-white/85">
+            Empowering families raising children with special needs across Africa. Because no family should have to find their way alone.
+          </p>
+          <div data-hero-actions className="mt-8 flex flex-wrap">
+            <Link
+              href="/donate"
+              className="group inline-flex py-3 items-center justify-center gap-2 rounded-md border border-white px-8 text-base font-semibold text-white transition duration-300 ease-in-out hover:bg-(--secondary) hover:border-(--secondary) hover:text-(--primary) focus:outline-none focus:ring-2 focus:ring-(--primary) focus:ring-offset-2"
+            >
+              Get support
+               <ArrowUpRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+            <Link
+              href="/donate"
+              className="group inline-flex min-h-14 items-center justify-center gap-2 px-8 text-base font-semibold text-white transition duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-(--primary) focus:ring-offset-2 underline decoration-white decoration-1 underline-offset-4"
+            >
+              Donate
+              <span className="sr-only">to Zira Childcare Foundation</span>
+              <GiTakeMyMoney size={26} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
           </div>
-          <div className="text-[#9bdd55] flex flex-wrap">
-            {["Deserves", "to", "be", "Told."].map((word, i) => (
-              <motion.span
-                key={i}
-                variants={sublineVariants}
-                className="inline-block mr-3"
-              >
-                {word}
-              </motion.span>
-            ))}
-          </div>
-        </h1>
-
-        <motion.p 
-          variants={textVariants}
-          className="text-[18px] mb-8 max-w-[600px] leading-relaxed"
-        >
-          Empowering children with special needs across Africa with stories, resources, and unwavering care.
-        </motion.p>
-
-        <motion.button
-          variants={buttonVariants}
-          whileHover={{ 
-            scale: 1.07,
-            backgroundColor: "#ffffff",
-            color: "#000000",
-          }}
-          whileTap={{ scale: 0.96 }}
-          animate={{
-            y: [0, -6, 0],
-          }}
-          transition={{
-            y: {
-              duration: 3,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 2,
-            }
-          }}
-          className="border-2 border-white rounded-[24px] cursor-pointer py-2 px-9 text-white font-semibold text-[18px] backdrop-blur-sm shadow-lg transition-colors duration-500"
-        >
-          <Link href="/donate">
-            Donate now
-          </Link>
-        </motion.button>
-      </motion.div>
+        </div>
+      </div>
     </section>
   );
-};
-
-export default Hero;
+}

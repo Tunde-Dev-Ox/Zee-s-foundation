@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import { Inter_Tight, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  variable: "--font-inter",
+const ultra = localFont({
+  src: "../../public/ultra.woff2",
+  variable: "--font-ultra",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-heading",
+const ziraBody = localFont({
+  src: "../../public/zirabody.woff2",
+  variable: "--font-zira-body",
   display: "swap",
 });
 
@@ -93,11 +92,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${interTight.variable} ${dmSans.variable} overflow-x-hidden`}>
-        {/* Skip to main content link for keyboard navigation */}
+      <body className={`${ultra.variable} ${ziraBody.variable} overflow-x-hidden tracking-tighter`}>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-green-700 focus:text-white focus:rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-100 focus:px-4 focus:py-2 focus:bg-green-700 focus:text-white focus:rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
         >
           Skip to main content
         </a>
