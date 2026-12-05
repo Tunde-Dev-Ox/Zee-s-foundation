@@ -16,7 +16,7 @@ export default function HomeAboutSection() {
         <span data-about-reveal className="text-sm font-light text-(--primary)">
           About
         </span>
-        <h2 data-about-reveal className="mt-2 text-5xl font-medium text-(--primary)">
+        <h2 data-about-reveal className="mt-2 text-5xl leading-[0.94] font-medium text-(--primary)">
           Zira Childcare Foundation is a non-profit organization dedicated to supporting children with special needs and their families across Africa.
         </h2>
         <div className="mt-8 flex justify-end">

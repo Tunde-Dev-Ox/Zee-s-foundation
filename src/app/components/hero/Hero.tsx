@@ -76,7 +76,7 @@ export default function Hero() {
     <section
       ref={heroRef}
       aria-labelledby="hero-title"
-      className="relative isolate flex items-end overflow-hidden text-white min-h-screen max-[580px]:min-h-[780px]"
+      className="relative isolate flex items-end overflow-hidden text-white h-screen"
     >
       <video
         src="https://www.pexels.com/download/video/5336511/"
@@ -95,7 +95,7 @@ export default function Hero() {
         <div data-hero-content className="max-w-212.5">
           <h1
             id="hero-title"
-            className="font-ultra max-w-212.5 text-[clamp(3rem,7.2vw,6.8rem)] leading-[0.98] tracking-tighter text-white text-balance"
+            className="font-ultra max-w-212.5 text-[clamp(3rem,7.2vw,6.8rem)] leading-[0.94] tracking-tighter text-white text-balance"
           >
             <span className="block overflow-hidden pb-[0.06em]">
               <span data-hero-line className="block">A little support.</span>

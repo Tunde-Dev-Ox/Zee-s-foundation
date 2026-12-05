@@ -67,7 +67,7 @@ export default async function LatestBlogs() {
               <span aria-hidden="true" className="size-2.5 rounded-full bg-(--primary)" />
               From the Zira journal
             </p>
-            <h2 id="latest-blogs-title" className="text-4xl leading-none tracking-[-0.045em] text-(--primary) sm:text-5xl lg:text-6xl">
+            <h2 id="latest-blogs-title" className="text-5xl leading-[0.94] text-(--primary)">
               Latest stories
             </h2>
           </div>

@@ -14,13 +14,13 @@ export default function FounderStorySection() {
     <section aria-labelledby="founder-story-title" className="bg-[#f8f6f0] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-28">
       <div className="mx-auto grid max-w-[1120px] gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-16">
         <div className="max-w-[580px]">
-          <h2 id="founder-story-title" className="text-4xl leading-[1.05] tracking-[-0.045em] text-(--primary) sm:text-5xl lg:text-6xl">
+          <h2 id="founder-story-title" className="text-5xl leading-[0.94] text-(--primary)">
             A mother&apos;s search for support became a community.
           </h2>
 
-          {/* <blockquote className="mt-8 border-l-2 border-[#9bdd55] pl-5 text-xl leading-snug text-[#173b2d] sm:text-2xl">
+          <blockquote className="mt-8 border-l-2 border-[#9bdd55] pl-5 text-xl leading-snug text-[#173b2d] sm:text-2xl">
             “No family should have to find their way alone.”
-          </blockquote> */}
+          </blockquote>
 
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <Link

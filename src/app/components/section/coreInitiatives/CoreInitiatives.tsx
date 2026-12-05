@@ -119,7 +119,7 @@ export default function CoreInitiatives() {
     <section aria-labelledby="initiatives-title" className="py-16 sm:py-20 lg:py-24">
       <div className="mx-auto grid max-w-[1120px] gap-12 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div>
-          <h2 id="initiatives-title" className="mb-8 text-5xl leading-tight tracking-[-0.04em] text-(--primary)">
+          <h2 id="initiatives-title" className="mb-8 text-5xl leading-[0.94] text-(--primary)">
             Support that meets families where they are.
           </h2>
 

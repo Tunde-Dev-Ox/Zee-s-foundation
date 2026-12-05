@@ -14,7 +14,7 @@ export default function HomeChallengeSection() {
     <section ref={sectionRef} className="home-challenge-section mt-12 py-12">
       <div className="mx-auto flex max-w-280 items-center justify-between px-5 max-[768px]:flex-col max-[768px]:gap-8">
         <div className="content">
-          <h2 data-challenge-reveal className="mt-2 text-5xl font-medium text-(--primary)">
+          <h2 data-challenge-reveal className="mt-2 text-5xl leading-[0.94] font-medium text-(--primary)">
             The Challenge
           </h2>
           <p data-challenge-reveal className="mt-4 max-w-112.5 text-base font-light tracking-tight text-(--tertiary)">

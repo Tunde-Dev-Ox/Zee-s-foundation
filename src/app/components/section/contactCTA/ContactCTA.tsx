@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 export default function ContactCTA() {
   return (
-    <section aria-labelledby="contact-cta-title" className="bg-[#0e3326] py-10 text-(--tertiary)">
+    <section aria-labelledby="contact-cta-title" className="bg-[#0e3326] py-10 text-(--tertiary) px-5">
       <div className="mx-auto max-w-[1120px] py-10">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:mb-10 sm:flex-row sm:items-end">
           <div>

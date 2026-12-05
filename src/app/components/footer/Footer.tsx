@@ -64,10 +64,9 @@ const Footer = () => (
       <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-[1.15fr_repeat(4,minmax(0,1fr))] lg:gap-x-10">
         <div className="max-w-[260px]">
           <div className="inline-flex items-center gap-3">
-            <Image src="/logo.png" alt="" width={44} height={44} className="brightness-0 invert" />
-            <span className="text-xl font-semibold tracking-[0.18em]">ZIRA</span>
+            <Image src="/logo.png" alt="" width={50} height={50} className="brightness-0 invert" />
           </div>
-          <p className="mt-5 max-w-[230px] text-sm italic leading-relaxed text-[#d4d8cb]">
+          <p className="max-w-[230px] text-sm italic leading-relaxed text-[#d4d8cb]">
             Every child&apos;s story deserves to be told. Every family deserves support.
           </p>
           <ul className="mt-6 flex items-center gap-3" aria-label="Social media">
